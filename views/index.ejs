@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Todo App</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <div class="card">
+      <div class="notebook-holes">
+        <div class="hole"></div>
+        <div class="hole"></div>
+        <div class="hole"></div>
+        <div class="hole"></div>
+        <div class="hole"></div>
+        <div class="hole"></div>
+      </div>
+      <div class="top-bar">
+        <div>
+          <span class="user-badge">
+            👤 <strong><%= user.username %></strong>
+          </span>
+        </div>
+        <button id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
+      </div>
+
+      <div class="card-header" style="text-align: left;">
+        <h1 class="app-title">Daftar Todo</h1>
+        <p class="subtitle">Kelola tugas harian Anda menggunakan Sequelize ORM</p>
+      </div>
+
+      <div id="alertBox" class="alert alert-error"></div>
+
+      <!-- Form Tambah Todo -->
+      <form id="addTodoForm" class="todo-input-group">
+        <input type="text" id="todoTitle" class="form-input" placeholder="Tuliskan tugas baru..." required>
+        <button type="submit" class="btn btn-primary">Tambah</button>
+      </form>
+
+      <!-- List Todo -->
+      <ul id="todoList" class="todo-list">
+        <% if (todos && todos.length > 0) { %>
+          <% todos.forEach(todo => { %>
+            <li class="todo-item <%= todo.is_done ? 'done' : '' %>" data-id="<%= todo.id %>">
+              <div class="todo-left">
+                <input type="checkbox" class="checkbox-custom" <%= todo.is_done ? 'checked' : '' %> onchange="toggleTodo(<%= todo.id %>, this.checked)">
+                <span class="todo-title"><%= todo.title %></span>
+              </div>
+              <div class="todo-actions">
+                <button class="btn btn-danger btn-sm" onclick="deleteTodo(<%= todo.id %>)">Hapus</button>
+              </div>
+            </li>
+          <% }); %>
+        <% } else { %>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-state-icon">📝</div>
+            <p>Belum ada todo. Tambahkan tugas baru di atas!</p>
+          </div>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      try {
+        await fetch('/api/auth/logout', { method: 'POST' });
+        window.location.href = '/login';
+      } catch (err) {
+        alert('Gagal logout');
+      }
+    });
+
+    // Tambah Todo
+    document.getElementById('addTodoForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const alertBox = document.getElementById('alertBox');
+      alertBox.style.display = 'none';
+
+      const titleInput = document.getElementById('todoTitle');
+      const title = titleInput.value.trim();
+      if (!title) return;
+
+      try {
+        const res = await fetch('/api/todos', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title })
+        });
+
+        const data = await res.json();
+        if (res.ok && data.success) {
+          window.location.reload();
+        } else {
+          alertBox.innerText = data.message || 'Gagal menambahkan todo';
+          alertBox.style.display = 'block';
+        }
+      } catch (err) {
+        alertBox.innerText = 'Terjadi kesalahan koneksi';
+        alertBox.style.display = 'block';
+      }
+    });
+
+    // Toggle Complete
+    async function toggleTodo(id, isDone) {
+      try {
+        const res = await fetch(`/api/todos/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ is_done: isDone })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          const item = document.querySelector(`.todo-item[data-id="${id}"]`);
+          if (item) {
+            if (isDone) item.classList.add('done');
+            else item.classList.remove('done');
+          }
+        } else {
+          alert(data.message || 'Gagal merubah status todo');
+          window.location.reload();
+        }
+      } catch (err) {
+        alert('Terjadi kesalahan koneksi');
+      }
+    }
+
+    // Hapus Todo
+    async function deleteTodo(id) {
+      if (!confirm('Apakah Anda yakin ingin menghapus todo ini?')) return;
+      try {
+        const res = await fetch(`/api/todos/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          const item = document.querySelector(`.todo-item[data-id="${id}"]`);
+          if (item) item.remove();
+          const list = document.getElementById('todoList');
+          if (list.children.length === 0) {
+            window.location.reload();
+          }
+        } else {
+          alert(data.message || 'Gagal menghapus todo');
+        }
+      } catch (err) {
+        alert('Terjadi kesalahan koneksi');
+      }
+    }
+  </script>
+</body>
+</html>

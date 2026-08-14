@@ -1,0 +1,387 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-desk: #e5dfd3;
+  --paper-bg: #fdfbf7;
+  --paper-line: #e2e8f0;
+  --margin-line: #f87171;
+  --ink-main: #1e293b;
+  --ink-muted: #64748b;
+  --ink-handwritten: #1e1b4b;
+  --primary-btn: #4f46e5;
+  --primary-btn-hover: #4338ca;
+  --danger-btn: #dc2626;
+  --danger-btn-hover: #b91c1c;
+  --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.05), inset 0 0 40px rgba(210, 195, 175, 0.15);
+  --radius-paper: 12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-desk);
+  /* Textured wooden/cozy background grain */
+  background-image: 
+    radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 0),
+    linear-gradient(to right, rgba(0,0,0,0.02) 1px, transparent 1px);
+  background-size: 24px 24px, 100% 100%;
+  color: var(--ink-main);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+}
+
+/* Container & Notebook Paper Card */
+.app-container {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Paper Notebook Container */
+.card {
+  position: relative;
+  background-color: var(--paper-bg);
+  /* Lined Paper Texture using linear gradient */
+  background-image: 
+    /* Red notebook margin line on left */
+    linear-gradient(to right, transparent 54px, var(--margin-line) 54px, var(--margin-line) 56px, transparent 56px),
+    /* Blue/Gray horizontal notebook lines */
+    repeating-linear-gradient(transparent, transparent 35px, var(--paper-line) 36px);
+  background-attachment: local;
+  border-radius: var(--radius-paper);
+  padding: 3rem 2.5rem 3rem 4.5rem; /* extra left padding for margin & spiral */
+  box-shadow: var(--card-shadow);
+  border: 1px solid #e2d9cc;
+  animation: paperAppear 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Stacked Paper Effect underneath */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: -6px;
+  bottom: -6px;
+  background: #f4efe6;
+  border: 1px solid #ded5c5;
+  border-radius: var(--radius-paper);
+  z-index: -1;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: -12px;
+  bottom: -12px;
+  background: #eae2d3;
+  border: 1px solid #d4c9b5;
+  border-radius: var(--radius-paper);
+  z-index: -2;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+}
+
+@keyframes paperAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) rotate(-1deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* Spiral Binding Holes on Left */
+.notebook-holes {
+  position: absolute;
+  left: 16px;
+  top: 2.5rem;
+  bottom: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hole {
+  width: 14px;
+  height: 14px;
+  background: #334155;
+  border-radius: 50%;
+  box-shadow: inset 2px 2px 4px rgba(0,0,0,0.6), 0 0 0 3px #cbd5e1;
+}
+
+/* Header */
+.card-header {
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+.app-title {
+  font-family: 'Caveat', cursive;
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: var(--ink-handwritten);
+  line-height: 1;
+  margin-bottom: 0.25rem;
+  letter-spacing: 0.5px;
+}
+
+.subtitle {
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Top Bar */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px dashed #cbd5e1;
+}
+
+.user-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  color: #334155;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+/* Forms & Inputs */
+.form-group {
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: var(--ink-main);
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s ease;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.form-input:focus {
+  border-color: var(--primary-btn);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* Todo Input Section */
+.todo-input-group {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.todo-input-group .form-input {
+  flex: 1;
+  font-family: 'Caveat', cursive;
+  font-size: 1.4rem;
+  padding: 0.5rem 1rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--primary-btn);
+  color: white;
+  box-shadow: 0 3px 8px rgba(79, 70, 229, 0.3);
+}
+
+.btn-primary:hover {
+  background: var(--primary-btn-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(79, 70, 229, 0.4);
+}
+
+.btn-danger {
+  background: #fee2e2;
+  color: var(--danger-btn);
+  border: 1px solid #fca5a5;
+}
+
+.btn-danger:hover {
+  background: var(--danger-btn);
+  color: white;
+}
+
+.btn-outline {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: var(--ink-muted);
+}
+
+.btn-outline:hover {
+  background: #f8fafc;
+  color: var(--ink-main);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-sm {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.825rem;
+}
+
+/* Alerts */
+.alert {
+  padding: 0.85rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+  display: none;
+}
+
+.alert-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.alert-success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+/* Links & Footer */
+.card-footer {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.link {
+  color: var(--primary-btn);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* Todo List Paper Style */
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.7);
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.todo-item:hover {
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.todo-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: 1;
+}
+
+.checkbox-custom {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary-btn);
+  cursor: pointer;
+}
+
+.todo-title {
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1e1b4b;
+  word-break: break-word;
+}
+
+.todo-item.done .todo-title {
+  text-decoration: line-through;
+  text-decoration-color: #ef4444;
+  text-decoration-thickness: 2px;
+  color: #94a3b8;
+}
+
+.todo-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--ink-muted);
+}
+
+.empty-state-icon {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}

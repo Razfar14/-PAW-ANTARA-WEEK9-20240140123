@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrasi - Todo App</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <div class="card">
+      <div class="notebook-holes">
+        <div class="hole"></div>
+        <div class="hole"></div>
+        <div class="hole"></div>
+        <div class="hole"></div>
+        <div class="hole"></div>
+        <div class="hole"></div>
+      </div>
+      <div class="card-header">
+        <h1 class="app-title">Registrasi Akun</h1>
+        <p class="subtitle">Buat akun baru untuk mulai menyimpan Todo</p>
+      </div>
+
+      <div id="alertBox" class="alert"></div>
+
+      <form id="registerForm">
+        <div class="form-group">
+          <label class="form-label" for="username">Username</label>
+          <input type="text" id="username" class="form-input" placeholder="Pilih username" required autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input type="password" id="password" class="form-input" placeholder="Buat password" required autocomplete="new-password">
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1.5rem;">
+          Daftar
+        </button>
+      </form>
+
+      <div class="card-footer">
+        Sudah punya akun? <a href="/login" class="link">Login di sini</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const alertBox = document.getElementById('alertBox');
+      alertBox.className = 'alert';
+      alertBox.style.display = 'none';
+
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          alertBox.className = 'alert alert-success';
+          alertBox.innerText = 'Registrasi berhasil! Mengalihkan ke login...';
+          alertBox.style.display = 'block';
+          setTimeout(() => {
+            window.location.href = '/login';
+          }, 1200);
+        } else {
+          alertBox.className = 'alert alert-error';
+          alertBox.innerText = data.message || 'Gagal registrasi';
+          alertBox.style.display = 'block';
+        }
+      } catch (err) {
+        alertBox.className = 'alert alert-error';
+        alertBox.innerText = 'Terjadi kesalahan koneksi';
+        alertBox.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

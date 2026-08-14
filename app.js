@@ -5,10 +5,15 @@ const { sequelize } = require("./models");
 
 const authRoutes = require("./routes/auth.routes");
 const todoRoutes = require("./routes/todo.routes");
+const webRoutes = require("./routes/web.routes");
 
 const app = express();
 
+app.set("view engine", "ejs");
+app.use(express.static("public"));
+
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 app.use(
   session({
@@ -24,10 +29,7 @@ app.use(
 
 app.use("/api/auth", authRoutes);
 app.use("/api/todos", todoRoutes);
-
-app.get("/", (req, res) => {
-  res.json({ message: "Todo API jalan 🚀" });
-});
+app.use("/", webRoutes);
 
 const PORT = process.env.PORT || 3000;
 
